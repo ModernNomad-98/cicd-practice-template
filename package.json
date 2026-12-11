@@ -1,0 +1,11 @@
+{
+  "name": "workshop-seats-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice project for the CI/CD foundation and GitHub lab. Synthetic data only.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  }
+}
