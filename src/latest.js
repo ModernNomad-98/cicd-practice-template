@@ -9,6 +9,6 @@ export async function loadLatest({
   if (!response.ok) throw new Error("no revision file");
   const revision = (await response.text()).trim();
   if (!revision) throw new Error("empty revision file");
-  await importModule(`./src/page.js?v=${encodeURIComponent(revision)}`);
+  await importModule(`./page.js?v=${encodeURIComponent(revision)}`);
   return revision;
 }

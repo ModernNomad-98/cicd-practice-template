@@ -16,7 +16,7 @@ test("a normal page load reads the newest revision and imports that version of t
   assert.equal(revision, "abc1234fullrevision");
   assert.deepEqual(calls, [
     { url: "revision.txt?123456", options: { cache: "no-store" } },
-    { imported: "./src/page.js?v=abc1234fullrevision" },
+    { imported: "./page.js?v=abc1234fullrevision" },
   ]);
 });
 
