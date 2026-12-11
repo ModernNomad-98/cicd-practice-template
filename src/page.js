@@ -1,4 +1,6 @@
-import { seatsLeft, statusLabel } from "./seats.js";
+// Match the seat functions to the deployed revision chosen by latest.js.
+const revision = new URL(import.meta.url).searchParams.get("v") ?? "local";
+const { seatsLeft, statusLabel } = await import(`./seats.js?v=${encodeURIComponent(revision)}`);
 
 // Synthetic workshops. No real people, organisations or bookings.
 const workshops = [
@@ -50,14 +52,5 @@ document.getElementById("clear").addEventListener("click", () => {
   localStorage.removeItem(KEY);
   render();
 });
-
-fetch("revision.txt")
-  .then((r) => (r.ok ? r.text() : Promise.reject(new Error("no revision file"))))
-  .then((text) => {
-    document.getElementById("revision").textContent = text.trim().slice(0, 7);
-  })
-  .catch(() => {
-    document.getElementById("revision").textContent = "not built";
-  });
 
 render();

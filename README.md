@@ -13,6 +13,7 @@ Everything in it is synthetic: the workshops, the numbers and the bookings are m
 | `src/seats.js` | Two small functions: `seatsLeft` and `statusLabel` |
 | `test/seats.test.js` | Five tests for those functions |
 | `index.html`, `src/page.js` | A page that lists three synthetic workshops and their seat labels |
+| `src/latest.js`, `test/latest.test.js` | Loads the newest revision and its page code instead of a browser's cached copy; two separate checks, not among the lesson's five seat tests |
 | `build.mjs` | The build check: copies the page into `dist/` and writes the revision shown on the page |
 
 There is nothing to install apart from Node.js (checked on version 24; the lab workflow uses version 22). The project has no dependencies.
@@ -21,10 +22,11 @@ There is nothing to install apart from Node.js (checked on version 24; the lab w
 
 ```
 npm test
+npm run test:latest
 npm run build
 ```
 
-`npm test` runs the tests with Node's built-in test runner. `npm run build` creates `dist/`.
+`npm test` runs the lesson's five seat tests with Node's built-in test runner. `npm run test:latest` checks the fresh-loading behaviour separately. `npm run build` creates `dist/`.
 
 ## What is deliberately not in it
 

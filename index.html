@@ -17,6 +17,15 @@
     <ul id="workshops"></ul>
     <p><button id="clear" type="button">Clear my test bookings</button></p>
     <footer>Revision: <code id="revision">…</code></footer>
-    <script type="module" src="src/page.js"></script>
+    <script type="module">
+      import { loadLatest } from "./src/latest.js";
+      loadLatest()
+        .then((revision) => {
+          document.getElementById("revision").textContent = revision.slice(0, 7);
+        })
+        .catch(() => {
+          document.getElementById("revision").textContent = "not built";
+        });
+    </script>
   </body>
 </html>

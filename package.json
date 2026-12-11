@@ -5,7 +5,8 @@
   "description": "Practice project for the CI/CD foundation and GitHub lab. Synthetic data only.",
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/seats.test.js",
+    "test:latest": "node --test test/latest.test.js",
     "build": "node build.mjs"
   }
 }
